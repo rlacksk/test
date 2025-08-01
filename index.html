@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WELCOME_NEIXIS_</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: lime;
+      font-family: 'Share Tech Mono', monospace;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      display: block;
+    }
+
+    h1 {
+      z-index: 1;
+      color: #00ff00;
+      font-size: 60px;
+      letter-spacing: 0.1em;
+      text-shadow: 0 0 10px #00ff00, 0 0 20px #00ff00;
+      user-select: none;
+      margin-bottom: 30px;
+    }
+
+    form {
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid #00ff00;
+      border-radius: 8px;
+      padding: 20px 40px;
+      box-shadow: 0 0 15px #00ff00;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    input {
+      font-family: 'Share Tech Mono', monospace;
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: black;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      font-size: 16px;
+      outline: none;
+      width: 220px;
+    }
+
+    button {
+      margin-top: 12px;
+      padding: 8px 20px;
+      font-family: inherit;
+      background: transparent;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: #00ff00;
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrixCanvas"></canvas>
+  <h1>WELCOME_NEIXIS_</h1>
+
+  <form id="loginForm" autocomplete="off">
+    <input type="text" id="id" placeholder="IDENTIFIER" required autocomplete="off" />
+    <input type="password" id="pw" placeholder="ACCESS CODE" required autocomplete="off" />
+    <button type="submit">LOGIN</button>
+  </form>
+
+  <script>
+    const canvas = document.getElementById("matrixCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const letters = "abcdefghijklmnopqrstuvwxyz0123456789";
+    const fontSize = 12;
+    let columns = Math.floor(canvas.width / fontSize);
+    let drops = Array(columns).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#00ff00";
+      ctx.font = `${fontSize}px monospace`;
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(drawMatrix, 33);
+
+    // resize 시 drops 배열 재설정
+    window.addEventListener("resize", () => {
+      columns = Math.floor(canvas.width / fontSize);
+      drops = Array(columns).fill(1);
+    });
+
+    // 로그인 처리
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("id").value.trim();
+      const pw = document.getElementById("pw").value.trim();
+
+      const validId = "0xneixi$";
+      const validPw = "spdltltm";
+
+      if (id === validId && pw === validPw) {
+        alert("WELCOME, NEIXIS!");
+        location.href = "home.html";
+        // 성공 후 동작 추가 가능
+      } else {
+        alert("ACCESS DENIED.");
+      }
+    });
+  </script>
+</body>
+</html>

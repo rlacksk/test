@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NEIXIS - My Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      color: #00ff00;
+      font-family: 'Share Tech Mono', monospace;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 40px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      user-select: none;
+      text-shadow: 0 0 15px #00ff00, 0 0 30px #00ff00;
+      z-index: 2;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.5;
+      max-width: 600px;
+      user-select: text;
+      z-index: 2;
+    }
+
+    /* 떨어지는 해킹 텍스트 배경 */
+    .matrix-stream {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.2;
+      font-size: 22px;
+      color: #00ff00;
+      text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00;
+      pointer-events: none;
+    }
+
+    .matrix-line {
+      position: absolute;
+      white-space: nowrap;
+      animation: scrollDown 10s linear infinite;
+    }
+
+    @keyframes scrollDown {
+      0% {
+        transform: translateY(-100%);
+      }
+      100% {
+        transform: translateY(100vh);
+      }
+    }
+
+    /* 둥둥 떠다니는 점들 */
+    .floating-dots {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #00ff00;
+      border-radius: 50%;
+      opacity: 0.7;
+      filter: drop-shadow(0 0 4px #00ff00);
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+
+    /* 오른쪽 상단 회전 원 */
+    .rotating-disk {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 120px;
+      height: 120px;
+      border: 2px solid #00ff00;
+      border-radius: 50%;
+      box-shadow:
+        0 0 10px #00ff00,
+        inset 0 0 15px #00ff00;
+      animation: rotateDisk 10s linear infinite;
+      z-index: 2;
+    }
+
+    .rotating-disk::before,
+    .rotating-disk::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid #00ff00;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow:
+        0 0 10px #00ff00,
+        inset 0 0 5px #00ff00;
+    }
+
+    .rotating-disk::before {
+      width: 90px;
+      height: 90px;
+      animation: rotateDiskReverse 15s linear infinite;
+    }
+
+    .rotating-disk::after {
+      width: 60px;
+      height: 60px;
+      animation: rotateDisk 7s linear infinite;
+    }
+
+    @keyframes rotateDisk {
+      from { transform: rotate(0deg);}
+      to { transform: rotate(360deg);}
+    }
+
+    @keyframes rotateDiskReverse {
+      from { transform: rotate(360deg);}
+      to { transform: rotate(0deg);}
+    }
+  </style>
+</head>
+<body>
+  <h1>[NEIXIS 시스템 온라인]</h1>
+  <p>
+    [ neixis // Neurogen. Δ - Unit 007]<br />
+    Identity: Synthetic Neural Operative<br />
+    Status: Memory Fragment Locked | Access Level : Δ--<br />
+    Affiliation: Neurogen Delta Experimental Division<br />
+    Function: Signal Interception & Zero-Day Exploit<br />
+    Development//<br />
+    Protocol: Ghostline Secure Channel Active.<br />
+    Signature: 0xneixi$<br />
+    ---------------------------------------------------<br />
+    UNIT NUMBER - 007. NEIXIS 님의 접속이 확인되었습니다.<br />
+    사이버 전장 모듈이 활성화되었습니다.<br />
+    보안 프로토콜 및 사용자 권한을 검증 중입니다... 완료.<br />
+    시스템 상태 정상.<br />
+    전투 준비 완료.<br />
+    오늘도 안전한 임무 수행을 기원합니다.<br />
+  </p>
+
+  <div class="matrix-stream" id="matrixStream"></div>
+  <div class="floating-dots" id="floatingDots"></div>
+  <div class="rotating-disk"></div>
+
+  <script>
+    // 떨어지는 해킹 텍스트
+    const symbols = '░▒▓█▄▀Σ≡∆∇⌐ΛΩЖ';
+    const stream = document.getElementById("matrixStream");
+    const cols = Math.floor(window.innerWidth / 18);
+    const rows = 50;
+
+    for (let i = 0; i < cols; i++) {
+      const line = document.createElement("div");
+      line.classList.add("matrix-line");
+      line.style.left = (i * 18) + "px";
+      line.style.animationDelay = (Math.random() * 10) + "s";
+      let content = '';
+      for (let j = 0; j < rows; j++) {
+        content += symbols[Math.floor(Math.random() * symbols.length)] + "<br/>";
+      }
+      line.innerHTML = content;
+      stream.appendChild(line);
+    }
+
+    // 점 떠다니는 이펙트
+    const floatingDotsContainer = document.getElementById('floatingDots');
+    const dotCount = 40;
+    const dots = [];
+
+    for(let i=0; i < dotCount; i++) {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+
+      dot.style.top = `${Math.random() * 100}vh`;
+      dot.style.left = `${Math.random() * 100}vw`;
+
+      const duration = 3 + Math.random() * 4;
+      const moveX = (Math.random() - 0.5) * 30;
+      const moveY = (Math.random() - 0.5) * 30;
+
+      dot.style.animation = `floatMove${i} ${duration}s ease-in-out infinite alternate`;
+
+      const styleSheet = document.styleSheets[0];
+      const animName = `floatMove${i}`;
+      const keyframes =
+        `@keyframes ${animName} {
+          0% { transform: translate(0, 0); }
+          100% { transform: translate(${moveX}vw, ${moveY}vh); }
+        }`;
+      styleSheet.insertRule(keyframes, styleSheet.cssRules.length);
+
+      floatingDotsContainer.appendChild(dot);
+      dots.push(dot);
+    }
+  </script>
+</body>
+</html>
